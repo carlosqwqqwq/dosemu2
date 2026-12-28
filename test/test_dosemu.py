@@ -31,6 +31,8 @@ from func_ds3_lock_writable import ds3_lock_writable
 from func_ds3_share_create_trunc import ds3_share_create_trunc
 from func_ds3_share_open_access import ds3_share_open_access
 from func_ds3_share_open_twice import ds3_share_open_twice
+from func_ds3_share_retry import (ds3_share_retry_delay,
+                                  mfs_share_retry_released)
 from func_fat_img_d_writable import fat_img_d_writable
 from func_fcb import (fcb_delete_common, fcb_find_common, fcb_read, fcb_read_alt_dta,
                       fcb_rename_common, fcb_write)
@@ -1478,6 +1480,36 @@ class OurTestCase(BaseTestCase):
         ds3_share_open_twice(self, "FAT")
 
     @mark(['mfstest', 'sharetest'])
+    def test_mfs_ds3_share_retry_open_delay(self):
+        """MFS DOSv3 share retry open delay"""
+        ds3_share_retry_delay(self, "MFS", "OPEN")
+
+    @mark(['fattest', 'sharetest'])
+    def test_fat_ds3_share_retry_open_delay(self):
+        """FAT DOSv3 share retry open delay"""
+        ds3_share_retry_delay(self, "FAT", "OPEN")
+
+    @mark(['fattest', 'sharetest'])
+    def test_fat_ds3_share_retry_read_delay(self):
+        """FAT DOSv3 share retry read delay"""
+        ds3_share_retry_delay(self, "FAT", "READ")
+
+    @mark(['fattest', 'sharetest'])
+    def test_fat_ds3_share_retry_write_delay(self):
+        """FAT DOSv3 share retry write delay"""
+        ds3_share_retry_delay(self, "FAT", "WRITE")
+
+    @mark(['mfstest', 'sharetest'])
+    def test_mfs_ds3_share_retry_open_released(self):
+        """MFS DOSv3 share retry open until released"""
+        mfs_share_retry_released(self, "OPEN")
+
+    @mark(['mfstest', 'sharetest'])
+    def test_mfs_ds3_share_retry_create_released(self):
+        """MFS DOSv3 share retry create until released"""
+        mfs_share_retry_released(self, "CREATE")
+
+    @mark(['mfstest', 'sharetest'])
     def test_mfs_ds3_share_open_delete_one_process_ds2(self):
         """MFS DOSv3 share open delete one process DOSv2"""
         ds3_share_open_access(self, "ONE", "MFS", "DELPTH")
@@ -1663,6 +1695,7 @@ class OurTestCase(BaseTestCase):
         video_font_load(self)
 
 DRDOS701TestCase = drdos701(OurTestCase, {
+    r"test_..._ds3_share_retry_.*": KNOWNFAIL,
     "test_command_com_psp_fcbs": KNOWNFAIL,
     "test_command_com_cmdline_length_new_dos01": UNSUPPORTED,
     "test_command_com_cmdline_length_new_dos02": UNSUPPORTED,
@@ -1701,6 +1734,7 @@ DRDOS701TestCase = drdos701(OurTestCase, {
 })
 
 FRDOS120TestCase = frdos120(OurTestCase, {
+    r"test_..._ds3_share_retry_.*": KNOWNFAIL,
     "test_command_com_psp_fcbs": KNOWNFAIL,
     "test_command_com_cmdline_length_old_dos01": UNSUPPORTED,
     "test_command_com_cmdline_length_old_dos02": UNSUPPORTED,
@@ -1775,6 +1809,7 @@ FRDOS120TestCase = frdos120(OurTestCase, {
 })
 
 FRDOS130TestCase = frdos130(OurTestCase, {
+    r"test_..._ds3_share_retry_.*": KNOWNFAIL,
     "test_command_com_psp_fcbs": KNOWNFAIL,
     "test_command_com_cmdline_length_old_dos01": UNSUPPORTED,
     "test_command_com_cmdline_length_old_dos02": UNSUPPORTED,
@@ -1831,6 +1866,7 @@ FRDOS130TestCase = frdos130(OurTestCase, {
 })
 
 FRDOSGITTestCase = frdosgit(OurTestCase, {
+    r"test_..._ds3_share_retry_.*": KNOWNFAIL,
     "test_command_com_cmdline_length_old_dos01": UNSUPPORTED,
     "test_command_com_cmdline_length_old_dos02": UNSUPPORTED,
     "test_fat_bpb_set_fstype_dinfo": KNOWNFAIL,
@@ -1863,6 +1899,7 @@ FRDOSGITTestCase = frdosgit(OurTestCase, {
 })
 
 MSDOS622TestCase = msdos622(OurTestCase, {
+    r"test_mfs_ds3_share_retry_.*": KNOWNFAIL,
     "test_command_com_cmdline_length_new_dos01": UNSUPPORTED,
     "test_command_com_cmdline_length_new_dos02": UNSUPPORTED,
     "test_fat32_img_d_writable": UNSUPPORTED,
@@ -1881,6 +1918,7 @@ MSDOS622TestCase = msdos622(OurTestCase, {
 })
 
 MSDOS700TestCase = msdos700(OurTestCase, {
+    r"test_mfs_ds3_share_retry_.*": KNOWNFAIL,
     "test_command_com_cmdline_length_old_dos01": UNSUPPORTED,
     "test_command_com_cmdline_length_old_dos02": UNSUPPORTED,
     "test_fat32_img_d_writable": UNSUPPORTED,
@@ -1896,6 +1934,7 @@ MSDOS700TestCase = msdos700(OurTestCase, {
 })
 
 MSDOS710TestCase = msdos710(OurTestCase, {
+    r"test_mfs_ds3_share_retry_.*": KNOWNFAIL,
     "test_command_com_cmdline_length_old_dos01": UNSUPPORTED,
     "test_command_com_cmdline_length_old_dos02": UNSUPPORTED,
     # Real mode sharing and locking was removed on MS-DOS 7.10
